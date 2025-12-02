@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+  完整导航系统启动文件
+  Full Navigation System Launch File
+  
+  启动所有导航模块：地图转换、全局规划、局部规划、轨迹跟踪
+-->
+<launch>
+  <!-- 全局参数 -->
+  <arg name="use_stanley" default="true" doc="使用Stanley控制器进行轨迹跟踪"/>
+  <arg name="global_algorithm" default="astar" doc="全局规划算法: astar, dijkstra"/>
+  <arg name="use_sim_time" default="false"/>
+  
+  <param name="/use_sim_time" value="$(arg use_sim_time)"/>
+  
+  <!-- TF -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="map_odom_tf"
+        args="0 0 0 0 0 0 map odom" unless="$(arg use_sim_time)"/>
+  
+  <!-- 地图转换器 -->
+  <include file="$(find autonomous_navigation)/launch/map_converter.launch">
+    <arg name="input_topic" value="/rtabmap/cloud_map"/>
+  </include>
+  
+  <!-- 全局路径规划器 -->
+  <include file="$(find autonomous_navigation)/launch/global_planner.launch">
+    <arg name="algorithm" value="$(arg global_algorithm)"/>
+    <arg name="map_topic" value="/output_occupancy_grid"/>
+  </include>
+  
+  <!-- 轨迹跟踪 -->
+  <group if="$(arg use_stanley)">
+    <!-- Stanley控制器 -->
+    <include file="$(find autonomous_navigation)/launch/stanley_tracker.launch">
+      <arg name="path_topic" value="/global_path"/>
+    </include>
+  </group>
+  
+  <group unless="$(arg use_stanley)">
+    <!-- DWA局部规划器 -->
+    <include file="$(find autonomous_navigation)/launch/local_planner.launch"/>
+  </group>
+  
+  <!-- RViz可视化 -->
+  <node pkg="rviz" type="rviz" name="rviz" 
+        args="-d $(find autonomous_navigation)/rviz/navigation.rviz"
+        if="$(eval not arg('use_sim_time'))"/>
+</launch>

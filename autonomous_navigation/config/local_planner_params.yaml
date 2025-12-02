@@ -1,0 +1,81 @@
+# 局部路径规划器参数配置
+# Local Planner Parameters
+
+# DWA 规划器参数
+dwa_local_planner:
+  # 速度限制
+  max_vel_x: 0.5              # 最大线速度 (m/s)
+  min_vel_x: 0.0              # 最小线速度 (m/s)
+  max_vel_theta: 1.0          # 最大角速度 (rad/s)
+  min_vel_theta: -1.0         # 最小角速度 (rad/s)
+  
+  # 加速度限制
+  acc_lim_x: 0.5              # 线加速度限制 (m/s²)
+  acc_lim_theta: 1.0          # 角加速度限制 (rad/s²)
+  
+  # 采样参数
+  vx_samples: 20              # 线速度采样数
+  vtheta_samples: 40          # 角速度采样数
+  
+  # 轨迹模拟
+  sim_time: 2.0               # 模拟时间 (s)
+  sim_granularity: 0.025      # 模拟粒度 (m)
+  
+  # 代价权重
+  path_distance_bias: 32.0    # 路径距离权重
+  goal_distance_bias: 24.0    # 目标距离权重
+  occdist_scale: 0.01         # 障碍物距离权重
+  
+  # 航向评分
+  heading_scoring: true       # 启用航向评分
+  heading_scoring_timestep: 0.8
+  
+  # 目标容差
+  xy_goal_tolerance: 0.1      # XY目标容差 (m)
+  yaw_goal_tolerance: 0.1     # 航向目标容差 (rad)
+  
+  # 前瞻距离
+  forward_point_distance: 0.325
+  
+  # 振荡抑制
+  oscillation_reset_dist: 0.05
+  oscillation_reset_angle: 0.2
+  
+  # 动态障碍物
+  use_dynamic_obstacles: true
+  dynamic_obstacle_inflation: 1.5
+  
+  # 控制周期
+  control_period: 0.05
+
+# 局部代价地图参数
+local_costmap:
+  global_frame: odom
+  robot_base_frame: base_link
+  update_frequency: 5.0
+  publish_frequency: 2.0
+  static_map: false
+  rolling_window: true
+  width: 6.0
+  height: 6.0
+  resolution: 0.05
+  
+  plugins:
+    - {name: obstacle_layer, type: "costmap_2d::ObstacleLayer"}
+    - {name: inflation_layer, type: "costmap_2d::InflationLayer"}
+  
+  obstacle_layer:
+    observation_sources: laser_scan_sensor
+    laser_scan_sensor:
+      topic: /scan
+      data_type: LaserScan
+      marking: true
+      clearing: true
+      min_obstacle_height: 0.1
+      max_obstacle_height: 2.0
+      obstacle_range: 3.0
+      raytrace_range: 4.0
+  
+  inflation_layer:
+    inflation_radius: 0.3
+    cost_scaling_factor: 10.0

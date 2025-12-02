@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<library path="lib/libstanley_controller">
+  <class name="autonomous_navigation/StanleyController" 
+         type="autonomous_navigation::StanleyController" 
+         base_class_type="nav_core::BaseLocalPlanner">
+    <description>
+      Stanley 轨迹跟踪控制器插件。
+      使用Stanley算法进行精确的轨迹跟踪控制，适用于低速场景。
+      Stanley trajectory tracking controller plugin for precise path following.
+    </description>
+  </class>
+</library>

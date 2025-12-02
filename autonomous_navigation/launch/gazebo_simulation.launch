@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+  Gazebo仿真环境启动文件
+  Gazebo Simulation Launch File
+  
+  启动Gazebo仿真环境和完整导航系统
+-->
+<launch>
+  <!-- 仿真参数 -->
+  <arg name="world" default="$(find autonomous_navigation)/worlds/test_world.world"/>
+  <arg name="robot_model" default="$(find autonomous_navigation)/urdf/robot.urdf"/>
+  <arg name="x" default="-7.0"/>
+  <arg name="y" default="-7.0"/>
+  <arg name="z" default="0.0"/>
+  <arg name="yaw" default="0.0"/>
+  <arg name="use_stanley" default="true"/>
+  <arg name="gui" default="true"/>
+  <arg name="paused" default="false"/>
+  
+  <!-- 使用仿真时间 -->
+  <param name="/use_sim_time" value="true"/>
+  
+  <!-- 启动Gazebo -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+  
+  <!-- 加载机器人描述 -->
+  <param name="robot_description" textfile="$(arg robot_model)"/>
+  
+  <!-- 生成机器人模型 -->
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_robot"
+        args="-urdf -model navigation_robot -param robot_description 
+              -x $(arg x) -y $(arg y) -z $(arg z) -Y $(arg yaw)"
+        output="screen"/>
+  
+  <!-- 机器人状态发布器 -->
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+    <param name="publish_frequency" value="50.0"/>
+  </node>
+  
+  <!-- 关节状态发布器 -->
+  <node pkg="joint_state_publisher" type="joint_state_publisher" name="joint_state_publisher">
+    <param name="rate" value="50"/>
+  </node>
+  
+  <!-- 地图服务器（加载静态地图） -->
+  <!-- 可选：如果有预建地图 -->
+  <!-- <node pkg="map_server" type="map_server" name="map_server"
+        args="$(find autonomous_navigation)/maps/test_map.yaml"/> -->
+  
+  <!-- 启动导航系统 -->
+  <include file="$(find autonomous_navigation)/launch/full_navigation.launch">
+    <arg name="use_stanley" value="$(arg use_stanley)"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+  
+  <!-- RViz可视化 -->
+  <node pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find autonomous_navigation)/rviz/navigation.rviz"/>
+</launch>

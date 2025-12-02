@@ -1,0 +1,39 @@
+# 设置导航目标服务
+# Set navigation goal service request
+
+# 目标位置
+geometry_msgs/PoseStamped goal
+
+# 导航模式: 0-普通导航, 1-精确到达, 2-快速到达
+int8 navigation_mode
+int8 MODE_NORMAL = 0
+int8 MODE_PRECISE = 1
+int8 MODE_FAST = 2
+
+# 是否使用Stanley跟踪
+bool use_stanley_tracker
+
+# Stanley参数覆盖(如果不使用默认参数)
+bool override_stanley_params
+float64 k_gain
+float64 k_soft
+float64 max_speed
+
+# 到达目标的容差
+float64 position_tolerance      # 位置容差(米)
+float64 orientation_tolerance   # 姿态容差(弧度)
+
+---
+# Response
+
+# 是否接受目标
+bool accepted
+
+# 预计到达时间(秒)
+float64 estimated_time
+
+# 预计路径长度(米)
+float64 estimated_distance
+
+# 信息
+string message

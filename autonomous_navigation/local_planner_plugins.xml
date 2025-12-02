@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<library path="lib/libdwa_local_planner_custom">
+  <class name="autonomous_navigation/DWALocalPlanner" 
+         type="autonomous_navigation::DWALocalPlanner" 
+         base_class_type="nav_core::BaseLocalPlanner">
+    <description>
+      DWA (Dynamic Window Approach) 局部路径规划器插件。
+      使用DWA算法进行局部路径规划和避障，支持动态障碍物检测。
+      DWA local path planner plugin with dynamic obstacle avoidance.
+    </description>
+  </class>
+</library>

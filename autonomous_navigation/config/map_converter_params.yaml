@@ -1,0 +1,33 @@
+# 地图转换器参数配置
+# Map Converter Parameters
+
+map_converter:
+  # 地图参数
+  resolution: 0.05            # 地图分辨率 (m/cell)
+  height_min: 0.1             # 最小高度阈值 (m)
+  height_max: 2.0             # 最大高度阈值 (m)
+  occupied_threshold: 0.65    # 占据阈值
+  free_threshold: 0.25        # 空闲阈值
+  
+  # 点云滤波参数
+  voxel_leaf_size: 0.05       # 体素滤波叶大小 (m)
+  statistical_mean_k: 50      # 统计滤波邻居数
+  statistical_std_dev: 1.0    # 统计滤波标准差倍数
+  
+  # 地图边界
+  map_padding: 1.0            # 地图边界扩展 (m)
+  
+  # 未知区域处理模式: 0-空闲, 1-占据, 2-未知
+  unknown_mode: 2
+  
+  # 障碍物膨胀
+  inflation_radius: 0.3       # 障碍物膨胀半径 (m)
+  
+  # 输入源: 0-点云, 1-OctoMap
+  input_source: 0
+  
+  # 发布频率
+  publish_rate: 1.0           # Hz
+  
+  # 帧ID
+  map_frame_id: "map"

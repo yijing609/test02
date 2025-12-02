@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+  地图转换器模块启动文件
+  Map Converter Module Launch File
+-->
+<launch>
+  <!-- 参数 -->
+  <arg name="input_topic" default="input_pointcloud"/>
+  <arg name="output_topic" default="output_occupancy_grid"/>
+  <arg name="config_file" default="$(find autonomous_navigation)/config/map_converter_params.yaml"/>
+  
+  <!-- 地图转换器节点 -->
+  <node pkg="autonomous_navigation" type="map_converter_node" name="map_converter" output="screen">
+    <!-- 加载配置文件 -->
+    <rosparam file="$(arg config_file)" command="load" ns=""/>
+    
+    <!-- 话题重映射 -->
+    <remap from="input_pointcloud" to="$(arg input_topic)"/>
+    <remap from="output_occupancy_grid" to="$(arg output_topic)"/>
+  </node>
+</launch>

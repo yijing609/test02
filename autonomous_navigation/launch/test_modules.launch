@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<!--
+  模块测试启动文件
+  Module Testing Launch File
+  
+  用于单独测试各个模块
+-->
+<launch>
+  <!-- 测试模式参数 -->
+  <arg name="test_mode" default="all" doc="测试模式: map_converter, global_planner, local_planner, stanley, all"/>
+  <arg name="use_sim_time" default="false"/>
+  
+  <param name="/use_sim_time" value="$(arg use_sim_time)"/>
+  
+  <!-- 静态TF -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="map_odom_tf"
+        args="0 0 0 0 0 0 map odom"/>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="odom_base_tf"
+        args="0 0 0 0 0 0 odom base_link"/>
+  
+  <!-- 地图转换器测试 -->
+  <group if="$(eval arg('test_mode') == 'map_converter' or arg('test_mode') == 'all')">
+    <node pkg="autonomous_navigation" type="map_converter_node" name="map_converter_test" output="screen">
+      <rosparam file="$(find autonomous_navigation)/config/map_converter_params.yaml" command="load"/>
+    </node>
+    
+    <!-- 测试点云发布器 -->
+    <node pkg="rostopic" type="rostopic" name="test_pointcloud_pub"
+          args="pub -r 1 /input_pointcloud sensor_msgs/PointCloud2 
+                '{header: {frame_id: map}, height: 1, width: 100, 
+                  fields: [{name: x, offset: 0, datatype: 7, count: 1},
+                           {name: y, offset: 4, datatype: 7, count: 1},
+                           {name: z, offset: 8, datatype: 7, count: 1}],
+                  is_bigendian: false, point_step: 12, row_step: 1200, 
+                  data: [], is_dense: true}'"
+          if="$(eval arg('test_mode') == 'map_converter')"/>
+  </group>
+  
+  <!-- 全局规划器测试 -->
+  <group if="$(eval arg('test_mode') == 'global_planner' or arg('test_mode') == 'all')">
+    <node pkg="autonomous_navigation" type="global_planner_node" name="global_planner_test" output="screen">
+      <rosparam file="$(find autonomous_navigation)/config/global_planner_params.yaml" command="load"/>
+      <param name="algorithm" value="astar"/>
+    </node>
+  </group>
+  
+  <!-- 局部规划器测试 -->
+  <group if="$(eval arg('test_mode') == 'local_planner' or arg('test_mode') == 'all')">
+    <node pkg="autonomous_navigation" type="local_planner_node" name="local_planner_test" output="screen">
+      <rosparam file="$(find autonomous_navigation)/config/local_planner_params.yaml" command="load"/>
+    </node>
+  </group>
+  
+  <!-- Stanley控制器测试 -->
+  <group if="$(eval arg('test_mode') == 'stanley' or arg('test_mode') == 'all')">
+    <node pkg="autonomous_navigation" type="stanley_controller_node" name="stanley_test" output="screen">
+      <rosparam file="$(find autonomous_navigation)/config/stanley_params.yaml" command="load"/>
+    </node>
+  </group>
+  
+  <!-- 模拟里程计发布器 -->
+  <node pkg="rostopic" type="rostopic" name="fake_odom_pub"
+        args="pub -r 50 /odom nav_msgs/Odometry 
+              '{header: {frame_id: odom}, child_frame_id: base_link,
+                pose: {pose: {position: {x: 0, y: 0, z: 0}, 
+                              orientation: {x: 0, y: 0, z: 0, w: 1}}},
+                twist: {twist: {linear: {x: 0, y: 0, z: 0}, 
+                                angular: {x: 0, y: 0, z: 0}}}}'"/>
+</launch>

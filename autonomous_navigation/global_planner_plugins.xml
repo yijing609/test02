@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<library path="lib/libastar_global_planner">
+  <class name="autonomous_navigation/AStarGlobalPlanner" 
+         type="autonomous_navigation::AStarGlobalPlanner" 
+         base_class_type="nav_core::BaseGlobalPlanner">
+    <description>
+      A* 全局路径规划器插件。
+      使用A*算法进行全局路径规划，支持启发式权重调节、路径平滑等功能。
+      A* global path planner plugin using A* algorithm with configurable heuristic weight and path smoothing.
+    </description>
+  </class>
+</library>
+
+<library path="lib/libdijkstra_global_planner">
+  <class name="autonomous_navigation/DijkstraGlobalPlanner" 
+         type="autonomous_navigation::DijkstraGlobalPlanner" 
+         base_class_type="nav_core::BaseGlobalPlanner">
+    <description>
+      Dijkstra 全局路径规划器插件。
+      使用Dijkstra算法进行全局路径规划，保证找到最短路径。
+      Dijkstra global path planner plugin guaranteeing optimal path.
+    </description>
+  </class>
+</library>

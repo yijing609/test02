@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+  集成测试launch文件
+  Integration test launch file
+-->
+<launch>
+  <param name="/use_sim_time" value="false"/>
+  
+  <!-- 加载机器人描述 -->
+  <param name="robot_description" textfile="$(find autonomous_navigation)/urdf/test_robot.urdf"/>
+  
+  <!-- 发布静态TF -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="map_to_odom"
+        args="0 0 0 0 0 0 map odom"/>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="odom_to_base"
+        args="0 0 0 0 0 0 odom base_link"/>
+  
+  <!-- 集成测试 -->
+  <test test-name="test_integration" pkg="autonomous_navigation" type="test_integration"
+        time-limit="120.0"/>
+</launch>

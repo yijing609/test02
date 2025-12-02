@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>autonomous_navigation</name>
+  <version>1.0.0</version>
+  <description>
+    自主导航系统包，包含三维地图转二维地图、路径规划和Stanley轨迹跟踪模块。
+    Autonomous navigation package including 3D to 2D map conversion, path planning, 
+    and Stanley trajectory tracking modules.
+  </description>
+
+  <maintainer email="developer@example.com">Developer</maintainer>
+  <license>MIT</license>
+
+  <author email="developer@example.com">Developer</author>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <!-- ROS Core Dependencies -->
+  <build_depend>roscpp</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>nav_msgs</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>visualization_msgs</build_depend>
+  <build_depend>tf2</build_depend>
+  <build_depend>tf2_ros</build_depend>
+  <build_depend>tf2_geometry_msgs</build_depend>
+  <build_depend>message_generation</build_depend>
+
+  <!-- Navigation Dependencies -->
+  <build_depend>move_base</build_depend>
+  <build_depend>nav_core</build_depend>
+  <build_depend>costmap_2d</build_depend>
+  <build_depend>base_local_planner</build_depend>
+  <build_depend>global_planner</build_depend>
+  <build_depend>dwa_local_planner</build_depend>
+
+  <!-- Mapping Dependencies -->
+  <build_depend>octomap</build_depend>
+  <build_depend>octomap_msgs</build_depend>
+  <build_depend>octomap_ros</build_depend>
+  <build_depend>pcl_ros</build_depend>
+  <build_depend>pcl_conversions</build_depend>
+
+  <!-- Gazebo Dependencies -->
+  <build_depend>gazebo_ros</build_depend>
+  <build_depend>gazebo_plugins</build_depend>
+
+  <!-- Other Dependencies -->
+  <build_depend>dynamic_reconfigure</build_depend>
+  <build_depend>pluginlib</build_depend>
+  <build_depend>actionlib</build_depend>
+  <build_depend>actionlib_msgs</build_depend>
+  <build_depend>move_base_msgs</build_depend>
+
+  <!-- Runtime Dependencies -->
+  <exec_depend>roscpp</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>tf2</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+  <exec_depend>message_runtime</exec_depend>
+  <exec_depend>move_base</exec_depend>
+  <exec_depend>nav_core</exec_depend>
+  <exec_depend>costmap_2d</exec_depend>
+  <exec_depend>base_local_planner</exec_depend>
+  <exec_depend>global_planner</exec_depend>
+  <exec_depend>dwa_local_planner</exec_depend>
+  <exec_depend>octomap</exec_depend>
+  <exec_depend>octomap_msgs</exec_depend>
+  <exec_depend>octomap_ros</exec_depend>
+  <exec_depend>pcl_ros</exec_depend>
+  <exec_depend>pcl_conversions</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend>dynamic_reconfigure</exec_depend>
+  <exec_depend>pluginlib</exec_depend>
+  <exec_depend>actionlib</exec_depend>
+  <exec_depend>actionlib_msgs</exec_depend>
+  <exec_depend>move_base_msgs</exec_depend>
+
+  <!-- Test Dependencies -->
+  <test_depend>rostest</test_depend>
+  <test_depend>rosunit</test_depend>
+
+  <export>
+    <!-- Global Planner Plugin -->
+    <nav_core plugin="${prefix}/global_planner_plugins.xml"/>
+    <!-- Local Planner Plugin -->
+    <nav_core plugin="${prefix}/local_planner_plugins.xml"/>
+    <!-- Stanley Controller Plugin -->
+    <nav_core plugin="${prefix}/stanley_controller_plugins.xml"/>
+  </export>
+
+</package>

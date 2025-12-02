@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+  全局路径规划器模块启动文件
+  Global Planner Module Launch File
+-->
+<launch>
+  <!-- 参数 -->
+  <arg name="algorithm" default="astar"/>
+  <arg name="config_file" default="$(find autonomous_navigation)/config/global_planner_params.yaml"/>
+  <arg name="map_topic" default="/map"/>
+  
+  <!-- 全局路径规划器节点 -->
+  <node pkg="autonomous_navigation" type="global_planner_node" name="global_planner" output="screen">
+    <!-- 基本参数 -->
+    <param name="algorithm" value="$(arg algorithm)"/>
+    <param name="global_frame" value="map"/>
+    <param name="robot_frame" value="base_link"/>
+    
+    <!-- 加载配置文件 -->
+    <rosparam file="$(arg config_file)" command="load"/>
+    
+    <!-- 话题重映射 -->
+    <remap from="map" to="$(arg map_topic)"/>
+  </node>
+</launch>

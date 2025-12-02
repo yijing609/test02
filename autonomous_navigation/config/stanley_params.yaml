@@ -1,0 +1,54 @@
+# Stanley轨迹跟踪控制器参数配置
+# Stanley Controller Parameters
+
+stanley_controller:
+  # Stanley核心参数
+  k_gain: 2.5                 # Stanley增益参数k
+  k_soft: 1.0                 # 软化参数（防止低速时除零）
+  k_heading: 1.0              # 航向误差增益
+  
+  # 速度控制
+  max_speed: 0.5              # 最大速度 (m/s)
+  min_speed: 0.05             # 最小速度 (m/s)
+  target_speed: 0.3           # 目标速度 (m/s)
+  
+  # 转向控制
+  max_steering_angle: 0.6     # 最大转向角 (rad)
+  max_steering_rate: 0.5      # 最大转向角速率 (rad/s)
+  
+  # 前瞻控制
+  lookahead_distance: 1.0     # 前瞻距离 (m)
+  min_lookahead_distance: 0.3 # 最小前瞻距离 (m)
+  lookahead_gain: 0.3         # 前瞻增益
+  
+  # 目标到达判定
+  goal_position_tolerance: 0.1      # 目标位置容差 (m)
+  goal_orientation_tolerance: 0.1   # 目标姿态容差 (rad)
+  
+  # 误差限制
+  max_cross_track_error: 2.0        # 最大横向误差 (m)
+  cross_track_error_deadband: 0.02  # 横向误差死区 (m)
+  
+  # 速度调节
+  speed_reduction_factor: 0.5       # 曲率速度衰减因子
+  curvature_threshold: 0.5          # 曲率阈值
+  
+  # 控制频率
+  control_frequency: 20.0           # Hz
+  
+  # 平滑滤波
+  steering_filter_alpha: 0.3        # 转向滤波系数
+  velocity_filter_alpha: 0.3        # 速度滤波系数
+  
+  # 倒车支持
+  allow_reverse: false
+  
+  # 路径结束行为: 0-停止, 1-保持, 2-继续
+  path_end_behavior: 0
+  
+  # 机器人参数
+  wheelbase: 0.5                    # 轴距 (m)
+  
+  # 帧ID
+  global_frame: "map"
+  robot_frame: "base_link"

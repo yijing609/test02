@@ -1,0 +1,37 @@
+# 地图转换服务
+# Map conversion service request
+
+# 输入地图类型: 0-使用订阅的点云, 1-使用订阅的OctoMap, 2-从文件加载
+int8 input_type
+int8 INPUT_SUBSCRIBED_POINTCLOUD = 0
+int8 INPUT_SUBSCRIBED_OCTOMAP = 1
+int8 INPUT_FROM_FILE = 2
+
+# 如果从文件加载，指定文件路径
+string input_file_path
+
+# 地图转换参数
+float32 resolution              # 目标分辨率(m/cell)
+float32 height_min              # 最小高度阈值(米)
+float32 height_max              # 最大高度阈值(米)
+float32 occupied_threshold      # 占据阈值
+float32 free_threshold          # 空闲阈值
+
+# 是否保存转换后的地图
+bool save_map
+string output_file_path
+
+---
+# Response
+
+# 是否成功
+bool success
+
+# 转换后的占据栅格地图
+nav_msgs/OccupancyGrid occupancy_grid
+
+# 状态信息
+autonomous_navigation/MapConverterStatus status
+
+# 错误信息
+string message

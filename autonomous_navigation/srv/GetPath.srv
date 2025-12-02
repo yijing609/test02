@@ -1,0 +1,44 @@
+# 路径获取服务
+# Path planning service request
+
+# 起点位置
+geometry_msgs/PoseStamped start
+
+# 目标位置
+geometry_msgs/PoseStamped goal
+
+# 规划类型: 0-仅全局规划, 1-仅局部规划, 2-全局+局部规划
+int8 planning_type
+int8 PLANNING_GLOBAL_ONLY = 0
+int8 PLANNING_LOCAL_ONLY = 1
+int8 PLANNING_FULL = 2
+
+# 使用的全局规划算法: "astar", "dijkstra", "default"
+string global_algorithm
+
+# 使用的局部规划算法: "dwa", "default"
+string local_algorithm
+
+# 是否考虑动态障碍物
+bool consider_dynamic_obstacles
+
+# 规划超时时间(秒)
+float64 timeout
+
+---
+# Response
+
+# 是否成功
+bool success
+
+# 全局规划路径
+nav_msgs/Path global_path
+
+# 局部规划路径(如果请求)
+nav_msgs/Path local_path
+
+# 规划状态
+autonomous_navigation/PlannerStatus status
+
+# 错误信息
+string message

@@ -1,0 +1,75 @@
+# 全局路径规划器参数配置
+# Global Planner Parameters
+
+# A* 规划器参数
+astar_global_planner:
+  # 算法参数
+  heuristic_weight: 1.0       # 启发式权重
+  heuristic_type: 1           # 启发式类型: 0-曼哈顿, 1-欧几里得, 2-对角线
+  neighbor_mode: 1            # 邻居模式: 0-4连通, 1-8连通
+  
+  # 代价参数
+  lethal_cost: 253.0          # 致命障碍物代价
+  neutral_cost: 50.0          # 中性代价
+  cost_factor: 0.8            # 代价因子
+  
+  # 路径优化
+  path_smoothing: true        # 启用路径平滑
+  smoothing_weight: 0.3       # 平滑权重
+  
+  # 规划限制
+  max_iterations: 10000       # 最大迭代次数
+  planning_timeout: 5.0       # 规划超时时间 (s)
+  goal_tolerance: 0.1         # 目标容差 (m)
+  obstacle_check_radius: 0.2  # 障碍物检测半径 (m)
+  
+  # 未知区域
+  allow_unknown: false        # 允许通过未知区域
+
+# Dijkstra 规划器参数
+dijkstra_global_planner:
+  neighbor_mode: 1
+  lethal_cost: 253.0
+  neutral_cost: 50.0
+  cost_factor: 0.8
+  path_smoothing: true
+  smoothing_weight: 0.3
+  max_iterations: 100000
+  planning_timeout: 10.0
+  goal_tolerance: 0.1
+  allow_unknown: false
+
+# 全局代价地图参数
+global_costmap:
+  global_frame: map
+  robot_base_frame: base_link
+  update_frequency: 1.0
+  publish_frequency: 1.0
+  static_map: true
+  rolling_window: false
+  resolution: 0.05
+  
+  plugins:
+    - {name: static_layer, type: "costmap_2d::StaticLayer"}
+    - {name: obstacle_layer, type: "costmap_2d::ObstacleLayer"}
+    - {name: inflation_layer, type: "costmap_2d::InflationLayer"}
+  
+  static_layer:
+    map_topic: /map
+    subscribe_to_updates: true
+  
+  obstacle_layer:
+    observation_sources: laser_scan_sensor
+    laser_scan_sensor:
+      topic: /scan
+      data_type: LaserScan
+      marking: true
+      clearing: true
+      min_obstacle_height: 0.1
+      max_obstacle_height: 2.0
+      obstacle_range: 5.0
+      raytrace_range: 6.0
+  
+  inflation_layer:
+    inflation_radius: 0.5
+    cost_scaling_factor: 5.0

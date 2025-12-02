@@ -1,0 +1,29 @@
+pointcloud_to_grid:
+  ros__parameters:
+    resolution: 0.2
+    width: 200
+    height: 200
+    origin_x: -20.0
+    origin_y: -20.0
+    z_min: -0.5
+    z_max: 1.5
+    occupancy_threshold: 3
+    frame_id: map
+
+a_star_planner:
+  ros__parameters:
+    frame_id: map
+    plan_rate_hz: 1.0
+
+stanley_tracker:
+  ros__parameters:
+    wheelbase: 0.8
+    gain: 2.0
+    softening: 1.0
+    target_speed: 0.7
+    max_steer: 0.785
+
+publish_demo_goals:
+  ros__parameters:
+    start: [0.0, 0.0, 0.0]
+    goal: [12.0, 2.0, 0.0]
